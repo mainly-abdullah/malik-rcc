@@ -1,0 +1,49 @@
+{
+  "companyName": "Malik RCC Construction",
+  "tagline": "Peshawar's Premier Structural Concrete & Reinforced Civil Engineering Specialists",
+  "phone": "+923001234567",
+  "whatsapp": "+923001234567",
+  "displayPhone": "+92 300 1234567",
+  "email": "info@malikrcc.pk",
+  "location": "University Road, Peshawar, Khyber Pakhtunkhwa, Pakistan",
+  "hours": "Mon - Sat: 08:00 AM - 06:00 PM",
+  "copyrightYear": 2026,
+  "heroTitle": "Structural Reliability, Documented",
+  "heroSubheadline": "Engineered RCC foundations, heavy commercial frameworks, and civic infrastructure built to withstand seismic stress across Peshawar & KP.",
+  "metrics": [
+    {
+      "label": "15+",
+      "value": "Years Experience",
+      "subtext": "Active in KP since 2011"
+    },
+    {
+      "label": "120+",
+      "value": "RCC Structures",
+      "subtext": "Zero structural failures"
+    },
+    {
+      "label": "100%",
+      "value": "On-Time Delivery",
+      "subtext": "Strict engineering timelines"
+    },
+    {
+      "label": "5000+ PSI",
+      "value": "Concrete Strength",
+      "subtext": "Tested batching standards"
+    }
+  ],
+  "services": [
+    {
+      "name": "Residential RCC",
+      "description": "Multi-story reinforced concrete basements, raft foundations, shear walls, and earthquake-resistant residential frames built to strict Pakistan Building Code standards."
+    },
+    {
+      "name": "Commercial Constructions",
+      "description": "Heavy-duty commercial plazas, shopping centers, multi-tier parking garages, and high-rise RCC skeleton structures engineered for maximum load capacity."
+    },
+    {
+      "name": "Infrastructure & Public Works",
+      "description": "Culverts, retaining walls, RCC bridges, stormwater drainage networks, and heavy public infrastructure designed for long-term durability and climate resilience."
+    }
+  ]
+}

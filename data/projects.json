@@ -1,0 +1,37 @@
+{
+  "projects": [
+    {
+      "id": "proj-001",
+      "title": "Khyber Residential Towers",
+      "location": "Hayatabad Phase 5, Peshawar",
+      "category": "Residential RCC",
+      "status": "COMPLETED",
+      "year": "2024",
+      "image": "images/uploads/khyber-towers.jpg",
+      "description": "A 12-story high-rise residential structure featuring deep pile foundations, post-tensioned RCC slabs, and seismic-dampened shear cores designed to withstand Grade 8 earthquake forces in the Peshawar valley.",
+      "specs": "12 Stories · 185,000 sq ft · 4500 PSI Batching · Grade 60 Rebar"
+    },
+    {
+      "id": "proj-002",
+      "title": "Peshawar Central Commercial Plaza",
+      "location": "University Road, Peshawar",
+      "category": "Commercial Constructions",
+      "status": "COMPLETED",
+      "year": "2025",
+      "image": "images/uploads/commercial-plaza.jpg",
+      "description": "Multi-level commercial complex built with heavy-duty RCC columns, double-basement parking raft, and cantilevered facade frames engineered for high foot-traffic and heavy commercial loads.",
+      "specs": "6 Stories + 2 Basements · 95,000 sq ft · Raft Foundation"
+    },
+    {
+      "id": "proj-003",
+      "title": "Northern Bypass RCC Flyover & Bridge",
+      "location": "Ring Road, Peshawar",
+      "category": "Infrastructure & Public Works",
+      "status": "ONGOING",
+      "year": "2026",
+      "image": "images/uploads/bypass-flyover.jpg",
+      "description": "Heavy public infrastructure project involving pre-stressed RCC girders, reinforced concrete piers, stormwater drainage channels, and retaining abutments along Peshawar's vital transit corridor.",
+      "specs": "450m Span · Pre-stressed Girders · 6000 PSI High-Density Concrete"
+    }
+  ]
+}

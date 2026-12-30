@@ -1,0 +1,69 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "site_settings"
+    label: "Site Info & Settings"
+    delete: false
+    editor:
+      preview: false
+    files:
+      - file: "data/site.json"
+        label: "Company Details, Services & Metrics"
+        name: "site"
+        fields:
+          - { label: "Company Name", name: "companyName", widget: "string", hint: "Full company name displayed in top navigation and footer." }
+          - { label: "Tagline", name: "tagline", widget: "string", hint: "Tagline shown in hero and footer." }
+          - { label: "Hero Title", name: "heroTitle", widget: "string", hint: "Main editorial hero headline on homepage." }
+          - { label: "Hero Subheadline", name: "heroSubheadline", widget: "text", hint: "Subhead text explaining engineering specialties." }
+          - { label: "Phone (Call Link)", name: "phone", widget: "string", hint: "International format for telephone links, e.g. +923001234567" }
+          - { label: "Phone (Display Text)", name: "displayPhone", widget: "string", hint: "Human readable phone number, e.g. +92 300 1234567" }
+          - { label: "WhatsApp Number", name: "whatsapp", widget: "string", hint: "WhatsApp number without spaces, e.g. +923001234567" }
+          - { label: "Email Address", name: "email", widget: "string", hint: "Official contact email address." }
+          - { label: "Office Location", name: "location", widget: "string", hint: "Physical address in Peshawar." }
+          - { label: "Operating Hours", name: "hours", widget: "string", hint: "Office & site working hours." }
+          - { label: "Copyright Year", name: "copyrightYear", widget: "number", value_type: "int", hint: "Copyright year in footer." }
+          - label: "Company Metrics"
+            name: "metrics"
+            widget: "list"
+            hint: "Key statistical proof points displayed in the metrics strip above the gallery."
+            fields:
+              - { label: "Stat Label", name: "label", widget: "string", hint: "e.g., 15+, 120+, 100%" }
+              - { label: "Stat Title", name: "value", widget: "string", hint: "e.g., Years Experience, RCC Structures" }
+              - { label: "Subtext", name: "subtext", widget: "string", hint: "e.g., Active in KP since 2011" }
+          - label: "Construction Services"
+            name: "services"
+            widget: "list"
+            hint: "Core engineering services offered."
+            fields:
+              - { label: "Service Name", name: "name", widget: "string", hint: "e.g., Residential RCC, Commercial Constructions" }
+              - { label: "Service Description", name: "description", widget: "text", hint: "Plain English description of structural services." }
+
+  - name: "projects_collection"
+    label: "Project Portfolio"
+    delete: false
+    editor:
+      preview: false
+    files:
+      - file: "data/projects.json"
+        label: "Project List"
+        name: "projects_list"
+        fields:
+          - label: "Projects Portfolio"
+            name: "projects"
+            widget: "list"
+            hint: "List of RCC construction projects in Peshawar."
+            fields:
+              - { label: "Project Identifier", name: "id", widget: "string", hint: "Unique identifier code e.g. proj-001" }
+              - { label: "Project Title", name: "title", widget: "string", hint: "Building or site title." }
+              - { label: "Location", name: "location", widget: "string", hint: "Peshawar neighborhood/road e.g., Hayatabad Phase 5" }
+              - { label: "Category", name: "category", widget: "select", options: ["Residential RCC", "Commercial Constructions", "Infrastructure & Public Works"], hint: "Filter category." }
+              - { label: "Status", name: "status", widget: "select", options: ["COMPLETED", "ONGOING"], hint: "Current status stamp." }
+              - { label: "Year", name: "year", widget: "string", hint: "Completion or active year." }
+              - { label: "Project Photo", name: "image", widget: "image", hint: "Upload project photo from mobile browser camera or gallery." }
+              - { label: "Description", name: "description", widget: "text", hint: "Technical structural details." }
+              - { label: "Specifications Line", name: "specs", widget: "string", hint: "Quick technical specs e.g., 12 Stories · 185,000 sq ft" }

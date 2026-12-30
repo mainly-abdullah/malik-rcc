@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Malik RCC Construction — Peshawar's premier reinforced concrete & civil engineering specialists. Earthquake-resistant residential, commercial, and civic infrastructure in Khyber Pakhtunkhwa.">
+  <title>Malik RCC Construction | Peshawar, Pakistan</title>
+
+  <!-- Google Fonts for Geometric Display & Body + Monospace for Serial Stamps -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    // Inline FOUC prevention script for stored dark/light theme
+    try {
+      const storedTheme = localStorage.getItem('malik_rcc_theme');
+      if (storedTheme === 'dark' || storedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', storedTheme);
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Announcement / Verification Strip -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span class="mono-tag"><span class="status-dot">●</span> PEC & KP-RCC REGISTERED SPECIALISTS</span>
+      <span class="top-bar-divider" aria-hidden="true">|</span>
+      <span class="top-bar-loc">UNIVERSITY ROAD, PESHAWAR, PAKISTAN</span>
+      <span class="top-bar-divider" aria-hidden="true">|</span>
+      <span class="mono-tag" id="header-hours">MON - SAT: 08:00 AM - 06:00 PM</span>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-logo" aria-label="Malik RCC Construction Homepage">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">MALIK RCC</span>
+          <span class="brand-sub">CONSTRUCTION</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#metrics" class="nav-link">Metrics</a></li>
+          <li><a href="#projects" class="nav-link">Portfolio</a></li>
+          <li><a href="#standards" class="nav-link">Standards</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Theme Toggle Button -->
+        <button type="button" id="theme-toggle" class="btn-theme-toggle" aria-label="Toggle light and dark color mode">
+          <span class="theme-icon icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-icon icon-moon" aria-hidden="true">🌙</span>
+          <span class="theme-label visually-hidden">Toggle Theme</span>
+        </button>
+
+        <!-- Quick Call CTA -->
+        <a href="tel:+923001234567" id="header-call-btn" class="btn btn-secondary header-btn-call">
+          <span aria-hidden="true">📞</span> Call Us
+        </a>
+
+        <!-- Quick WhatsApp CTA -->
+        <a href="https://wa.me/923001234567" id="header-wa-btn" class="btn btn-whatsapp header-btn-wa" target="_blank" rel="noopener">
+          <span aria-hidden="true">💬</span> WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="main-content">
+
+    <!-- Hero Section ("The Logbook" Asymmetric Editorial Split) -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <!-- Left Side Editorial Copy & CTAs -->
+        <div class="hero-content">
+          <div class="mono-badge">
+            <span class="mono-code">[LOGBOOK INDEX // STRUCTURAL SPECIFICATIONS]</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-headline">
+            Structural Reliability, Documented
+          </h1>
+
+          <p id="hero-subhead" class="hero-subheadline">
+            Engineered RCC foundations, heavy commercial frameworks, and civic infrastructure built to withstand seismic stress across Peshawar &amp; Khyber Pakhtunkhwa.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="https://wa.me/923001234567" id="hero-whatsapp-cta" class="btn btn-whatsapp btn-lg" target="_blank" rel="noopener">
+              <span class="btn-icon" aria-hidden="true">💬</span>
+              <span>WhatsApp Consultation</span>
+            </a>
+
+            <a href="tel:+923001234567" id="hero-call-cta" class="btn btn-call btn-lg">
+              <span class="btn-icon" aria-hidden="true">📞</span>
+              <span>Direct Phone Call</span>
+            </a>
+
+            <a href="#projects" class="btn btn-outline btn-lg">
+              <span>View Logbook (3)</span>
+            </a>
+          </div>
+
+          <div class="hero-meta-tags">
+            <span class="meta-tag">✓ Grade 60 Rebar</span>
+            <span class="meta-tag">✓ 5000 PSI Tested Batching</span>
+            <span class="meta-tag">✓ PBC 2021 Seismic Zone 3</span>
+          </div>
+        </div>
+
+        <!-- Right Side Featured Frame -->
+        <div class="hero-media-frame">
+          <div class="editorial-frame">
+            <img src="images/uploads/hero-featured.jpg" alt="Featured RCC structural foundation framework project in Hayatabad, Peshawar" width="800" height="600" fetchpriority="high" class="hero-img">
+            <div class="frame-tag-overlay">
+              <span class="mono-tag">[FRAME #01-PESHAWAR]</span>
+              <span class="frame-title">Khyber Towers Shear Core Frame</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Metrics Strip (Positioned Above Gallery) -->
+    <section id="metrics" class="metrics-section" aria-label="Company Engineering Metrics">
+      <div class="container">
+        <div class="metrics-strip" id="metrics-container">
+          <div class="metric-card">
+            <span class="metric-num">15+</span>
+            <span class="metric-title">Years Experience</span>
+            <span class="metric-sub">Active in KP since 2011</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-num">120+</span>
+            <span class="metric-title">RCC Structures</span>
+            <span class="metric-sub">Zero structural failures</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-num">100%</span>
+            <span class="metric-title">On-Time Delivery</span>
+            <span class="metric-sub">Strict engineering timelines</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-num">5000+ PSI</span>
+            <span class="metric-title">Concrete Strength</span>
+            <span class="metric-sub">Tested batching standards</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">01 / CAPABILITIES</span>
+          <h2 id="services-title" class="section-title">Core RCC Engineering Services</h2>
+          <p class="section-desc">Specialized reinforced cement concrete construction for residential, commercial, and civic requirements.</p>
+        </div>
+
+        <div class="services-grid" id="services-container">
+          <article class="service-card">
+            <span class="service-num">01</span>
+            <h3 class="service-name">Residential RCC</h3>
+            <p class="service-desc">Multi-story reinforced concrete basements, raft foundations, shear walls, and earthquake-resistant residential frames built to strict Pakistan Building Code standards.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-num">02</span>
+            <h3 class="service-name">Commercial Constructions</h3>
+            <p class="service-desc">Heavy-duty commercial plazas, shopping centers, multi-tier parking garages, and high-rise RCC skeleton structures engineered for maximum load capacity.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-num">03</span>
+            <h3 class="service-name">Infrastructure &amp; Public Works</h3>
+            <p class="service-desc">Culverts, retaining walls, RCC bridges, stormwater drainage networks, and heavy public infrastructure designed for long-term durability and climate resilience.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Projects Section -->
+    <section id="projects" class="projects-section" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-num">02 / PORTFOLIO LOGBOOK</span>
+          <h2 id="projects-title" class="section-title">Documented Project Portfolio</h2>
+          <p class="section-desc">Explore verified structural concrete developments executed across Peshawar and Khyber Pakhtunkhwa.</p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-wrapper" role="region" aria-label="Project Category Filters">
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter projects by category">
+            <button type="button" role="tab" class="filter-btn active" data-category="all" aria-selected="true" aria-controls="projects-grid">
+              All Projects (<span id="count-all">3</span>)
+            </button>
+            <button type="button" role="tab" class="filter-btn" data-category="Residential RCC" aria-selected="false" aria-controls="projects-grid">
+              Residential RCC (<span id="count-res">1</span>)
+            </button>
+            <button type="button" role="tab" class="filter-btn" data-category="Commercial Constructions" aria-selected="false" aria-controls="projects-grid">
+              Commercial (<span id="count-com">1</span>)
+            </button>
+            <button type="button" role="tab" class="filter-btn" data-category="Infrastructure &amp; Public Works" aria-selected="false" aria-controls="projects-grid">
+              Infrastructure (<span id="count-inf">1</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projects-grid" aria-live="polite">
+          <!-- Populated by app.js from data/projects.json with fallback -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Standards & Specifications Section -->
+    <section id="standards" class="standards-section" aria-labelledby="standards-title">
+      <div class="container">
+        <div class="standards-box">
+          <div class="standards-text">
+            <span class="section-num">03 / TECHNICAL SPECIFICATIONS</span>
+            <h2 id="standards-title" class="standards-heading">Seismic Safety &amp; Concrete Batching Standards</h2>
+            <p>
+              Peshawar lies in Seismic Zone 3. Malik RCC Construction adheres strictly to the <strong>Pakistan Building Code (PBC-2021)</strong> and <strong>ACI 318</strong> structural guidelines. Every pour undergoes cube compression testing at recognized KP laboratories.
+            </p>
+          </div>
+          <div class="standards-grid">
+            <div class="spec-item">
+              <span class="spec-label">REBAR SPECIFICATION</span>
+              <span class="spec-value">Grade 60 Deformed Steel Bars</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">COMPRESSIVE STRENGTH</span>
+              <span class="spec-value">3000 PSI to 6000 PSI Batching</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">FOUNDATION ENGINE</span>
+              <span class="spec-value">Deep Rafts, Friction Piles, Isolated Footings</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">LABORATORY COMPLIANCE</span>
+              <span class="spec-value">UTP Peshawar Certified Cubes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Direct Action Section -->
+    <section id="contact" class="contact-section" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <span class="section-num">04 / GET IN TOUCH</span>
+            <h2 id="contact-title" class="contact-heading">Discuss Your Construction Site in Peshawar</h2>
+            <p class="contact-lead">
+              Our engineering team is ready to evaluate structural drawings, conduct site visits, and prepare RCC estimation BOQs.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">📍</span>
+                <div>
+                  <strong class="contact-label">Office Location</strong>
+                  <span id="contact-location">University Road, Peshawar, Khyber Pakhtunkhwa, Pakistan</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">📞</span>
+                <div>
+                  <strong class="contact-label">Direct Phone Line</strong>
+                  <a href="tel:+923001234567" id="contact-phone" class="contact-link">+92 300 1234567</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">💬</span>
+                <div>
+                  <strong class="contact-label">Instant WhatsApp</strong>
+                  <a href="https://wa.me/923001234567" id="contact-wa" class="contact-link" target="_blank" rel="noopener">+92 300 1234567 (WhatsApp)</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">✉️</span>
+                <div>
+                  <strong class="contact-label">Official Email</strong>
+                  <a href="mailto:info@malikrcc.pk" id="contact-email" class="contact-link">info@malikrcc.pk</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-icon" aria-hidden="true">🕒</span>
+                <div>
+                  <strong class="contact-label">Working Hours</strong>
+                  <span id="contact-hours">Mon - Sat: 08:00 AM - 06:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <h3 class="contact-card-title">Immediate Site Assessment</h3>
+            <p>Send project drawings or site coordinates directly via WhatsApp or phone for instant feedback from our chief engineer.</p>
+            
+            <div class="contact-card-actions">
+              <a href="https://wa.me/923001234567" id="contact-card-wa" class="btn btn-whatsapp btn-block btn-lg" target="_blank" rel="noopener">
+                <span>Chat on WhatsApp</span>
+              </a>
+              <a href="tel:+923001234567" id="contact-card-call" class="btn btn-call btn-block btn-lg">
+                <span>Call +92 300 1234567</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-title">MALIK RCC CONSTRUCTION</span>
+        <span class="footer-sub">Structural Concrete &amp; Civil Engineering Specialists · Peshawar</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="/admin/" class="footer-admin-link">Decap CMS Login</a>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <a href="#main-content">Back to Top ↑</a>
+      </div>
+
+      <div class="footer-copy">
+        &copy; <span id="copyright-year">2026</span> Malik RCC Construction. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal / Mobile Drawer (Native HTML Dialog) -->
+  <dialog id="project-modal" class="project-modal" closedby="any" aria-labelledby="modal-project-title" aria-describedby="modal-project-desc">
+    <div class="modal-wrapper">
+      <header class="modal-header">
+        <div class="modal-tags">
+          <span class="mono-badge-sm" id="modal-project-id">LOG-001</span>
+          <span class="status-badge" id="modal-project-status">COMPLETED</span>
+          <span class="category-badge" id="modal-project-category">Residential RCC</span>
+        </div>
+        <button type="button" id="modal-close-btn" class="modal-close-btn" aria-label="Close project modal">✕</button>
+      </header>
+
+      <div class="modal-body">
+        <h2 id="modal-project-title" class="modal-title">Khyber Residential Towers</h2>
+        <div class="modal-location" id="modal-project-location">📍 Hayatabad Phase 5, Peshawar</div>
+
+        <div class="modal-image-frame">
+          <img id="modal-project-img" src="" alt="" class="modal-img">
+        </div>
+
+        <div class="modal-specs-box" id="modal-project-specs-box">
+          <strong class="specs-heading">TECHNICAL SPECIFICATIONS:</strong>
+          <p id="modal-project-specs" class="modal-specs">12 Stories · 185,000 sq ft · 4500 PSI Batching · Grade 60 Rebar</p>
+        </div>
+
+        <div class="modal-description-box">
+          <strong class="desc-heading">PROJECT OVERVIEW:</strong>
+          <p id="modal-project-desc" class="modal-desc">Detailed structural description will load here.</p>
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <a href="https://wa.me/923001234567" id="modal-wa-cta" class="btn btn-whatsapp" target="_blank" rel="noopener">Inquire About Similar Project</a>
+        <button type="button" id="modal-close-footer" class="btn btn-outline">Close</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
