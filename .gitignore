@@ -1,1 +1,4 @@
-graphify-out/ 
+graphify-out/
+.obsidian/
+.taste-skill/
+.claude/

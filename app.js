@@ -12,41 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     triggerElement: null
   };
 
-  // Fallback Data (Guarantees zero UI failure if fetch fails or running directly off file://)
-  const fallbackSite = {
-    companyName: "Malik RCC Construction",
-    tagline: "Peshawar's Premier Structural Concrete & Reinforced Civil Engineering Specialists",
-    phone: "+923001234567",
-    whatsapp: "+923001234567",
-    displayPhone: "+92 300 1234567",
-    email: "info@malikrcc.pk",
-    location: "University Road, Peshawar, Khyber Pakhtunkhwa, Pakistan",
-    hours: "Mon - Sat: 08:00 AM - 06:00 PM",
-    copyrightYear: 2026,
-    heroTitle: "Structural Reliability, Documented",
-    heroSubheadline: "Engineered RCC foundations, heavy commercial frameworks, and civic infrastructure built to withstand seismic stress across Peshawar & KP.",
-    metrics: [
-      { label: "15+", value: "Years Experience", subtext: "Active in KP since 2011" },
-      { label: "120+", value: "RCC Structures", subtext: "Zero structural failures" },
-      { label: "100%", value: "On-Time Delivery", subtext: "Strict engineering timelines" },
-      { label: "5000+ PSI", value: "Concrete Strength", subtext: "Tested batching standards" }
-    ],
-    services: [
-      {
-        name: "Residential RCC",
-        description: "Multi-story reinforced concrete basements, raft foundations, shear walls, and earthquake-resistant residential frames built to strict Pakistan Building Code standards."
-      },
-      {
-        name: "Commercial Constructions",
-        description: "Heavy-duty commercial plazas, shopping centers, multi-tier parking garages, and high-rise RCC skeleton structures engineered for maximum load capacity."
-      },
-      {
-        name: "Infrastructure & Public Works",
-        description: "Culverts, retaining walls, RCC bridges, stormwater drainage networks, and heavy public infrastructure designed for long-term durability and climate resilience."
-      }
-    ]
-  };
-
+  // shortcut: mirrors data/projects.json for file:// fallback; keep synced when editing projects locally
   const fallbackProjects = [
     {
       id: "proj-001",
@@ -89,15 +55,17 @@ document.addEventListener('DOMContentLoaded', () => {
   async function initApp() {
     setupThemeToggle();
     await loadData();
-    renderSiteInfo();
-    renderMetrics();
-    renderServices();
+    if (state.site) {
+      renderSiteInfo();
+      renderMetrics();
+      renderServices();
+    }
     renderProjects();
     setupFilters();
     setupModalEvents();
   }
 
-  // 1. Data Fetching with Graceful Fallback
+  // 1. Data Fetching (static HTML covers site info if fetch fails)
   async function loadData() {
     try {
       const [siteRes, projectsRes] = await Promise.all([
@@ -107,8 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (siteRes && siteRes.ok) {
         state.site = await siteRes.json();
-      } else {
-        state.site = fallbackSite;
       }
 
       if (projectsRes && projectsRes.ok) {
@@ -119,32 +85,53 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (err) {
       console.warn('Data fetch fallback active:', err);
-      state.site = fallbackSite;
       state.projects = fallbackProjects;
     }
   }
 
   // 2. Render Site Details
   function renderSiteInfo() {
-    const s = state.site || fallbackSite;
+    const s = state.site;
+    const displayPhone = s.displayPhone || s.phone;
 
-    // Headings & Text
+    // Company Identity & Tagline
+    if (s.companyName) {
+      const parts = s.companyName.trim().split(/\s+/);
+      const sub = parts.length > 1 ? parts.pop() : '';
+      updateTextContent('brand-title', parts.join(' ').toUpperCase());
+      updateTextContent('brand-sub', sub.toUpperCase());
+      setAttribute('brand-logo', 'aria-label', `${s.companyName} Homepage`);
+      updateTextContent('footer-company-name', s.companyName.toUpperCase());
+      updateTextContent('footer-copyright-name', s.companyName);
+      document.title = `${s.companyName} | Peshawar, Pakistan`;
+    }
+    updateTextContent('footer-tagline', s.tagline);
+
+    // Hero Content & Featured Frame
     updateTextContent('hero-title', s.heroTitle);
     updateTextContent('hero-subhead', s.heroSubheadline);
-    updateTextContent('header-hours', s.hours ? `MON - SAT: ${s.hours}` : null);
+    setAttribute('hero-img', 'src', s.heroImage);
+    setAttribute('hero-img', 'alt', s.heroFrameTitle);
+    updateTextContent('hero-frame-tag', s.heroFrameTag);
+    updateTextContent('hero-frame-title', s.heroFrameTitle);
+
+    // Hours, Location & Contact Text
+    updateTextContent('header-hours', s.hours ? s.hours.toUpperCase() : null);
+    updateTextContent('top-bar-loc', s.location ? s.location.toUpperCase() : null);
     updateTextContent('contact-location', s.location);
-    updateTextContent('contact-phone', s.displayPhone || s.phone);
-    updateTextContent('contact-wa', `${s.displayPhone || s.phone} (WhatsApp)`);
+    updateTextContent('contact-phone', displayPhone);
+    updateTextContent('contact-wa', displayPhone ? `${displayPhone} (WhatsApp)` : null);
+    updateTextContent('contact-card-call', displayPhone ? `Call ${displayPhone}` : null);
     updateTextContent('contact-email', s.email);
     updateTextContent('contact-hours', s.hours);
     updateTextContent('copyright-year', s.copyrightYear || 2026);
 
     // Links & CTAs
-    const rawPhone = (s.phone || '').replace(/[^\d+]/g, '');
-    const rawWa = (s.whatsapp || s.phone || '').replace(/[^\d+]/g, '');
+    const rawPhone = String(s.phone || '').replace(/[^\d+]/g, '');
+    const rawWa = sanitizeWa(s.whatsapp || s.phone);
 
-    const phoneUrl = `tel:${rawPhone}`;
-    const waUrl = `https://wa.me/${rawWa.replace('+', '')}`;
+    const phoneUrl = rawPhone ? `tel:${rawPhone}` : '';
+    const waUrl = rawWa ? `https://wa.me/${rawWa}` : '';
 
     setAttribute('header-call-btn', 'href', phoneUrl);
     setAttribute('header-wa-btn', 'href', waUrl);
@@ -152,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setAttribute('hero-whatsapp-cta', 'href', waUrl);
     setAttribute('contact-phone', 'href', phoneUrl);
     setAttribute('contact-wa', 'href', waUrl);
-    setAttribute('contact-email', 'href', `mailto:${s.email}`);
+    setAttribute('contact-email', 'href', s.email ? `mailto:${s.email}` : '');
     setAttribute('contact-card-call', 'href', phoneUrl);
     setAttribute('contact-card-wa', 'href', waUrl);
   }
@@ -160,12 +147,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // 3. Render Metrics Strip
   function renderMetrics() {
     const container = document.getElementById('metrics-container');
-    if (!container || !state.site || !state.site.metrics) return;
+    if (!container || !state.site.metrics) return;
 
     container.innerHTML = state.site.metrics.map(m => `
       <div class="metric-card">
-        <span class="metric-num">${escapeHtml(m.label)}</span>
-        <span class="metric-title">${escapeHtml(m.value)}</span>
+        <span class="metric-num">${escapeHtml(m.value)}</span>
+        <span class="metric-title">${escapeHtml(m.label)}</span>
         <span class="metric-sub">${escapeHtml(m.subtext)}</span>
       </div>
     `).join('');
@@ -174,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 4. Render Services Section
   function renderServices() {
     const container = document.getElementById('services-container');
-    if (!container || !state.site || !state.site.services) return;
+    if (!container || !state.site.services) return;
 
     container.innerHTML = state.site.services.map((svc, idx) => `
       <article class="service-card">
@@ -198,8 +185,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (filtered.length === 0) {
       grid.innerHTML = `
-        <div style="grid-column: 1 / -1; padding: 3rem 1rem; text-align: center; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
-          <p style="font-size: 1.1rem; color: var(--text-muted);">No projects found in this category.</p>
+        <div class="projects-empty">
+          <p>No projects found in this category.</p>
         </div>
       `;
       return;
@@ -219,7 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <div class="project-info">
             <div class="project-meta-top">
-              <span>LOG #${escapeHtml(p.id.toUpperCase())}</span>
+              <span>${escapeHtml(formatLogId(p.id))}</span>
               <span>${escapeHtml(p.year)}</span>
             </div>
             <h3 class="project-title">${escapeHtml(p.title)}</h3>
@@ -269,11 +256,11 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         filterBar.querySelectorAll('.filter-btn').forEach(b => {
           b.classList.remove('active');
-          b.setAttribute('aria-selected', 'false');
+          b.setAttribute('aria-pressed', 'false');
         });
 
         btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
+        btn.setAttribute('aria-pressed', 'true');
         state.activeCategory = btn.getAttribute('data-category');
         renderProjects();
       });
@@ -290,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modal = document.getElementById('project-modal');
     if (!modal) return;
 
-    updateTextContent('modal-project-id', `LOG #${project.id.toUpperCase()}`);
+    updateTextContent('modal-project-id', formatLogId(project.id));
 
     const statusBadge = document.getElementById('modal-project-status');
     if (statusBadge) {
@@ -312,16 +299,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Dynamic WhatsApp inquiry link
     const waCta = document.getElementById('modal-wa-cta');
-    if (waCta && state.site) {
-      const rawWa = (state.site.whatsapp || state.site.phone || '').replace(/[^\d]/g, '');
-      const message = encodeURIComponent(`Hi Malik RCC Construction, I want to inquire about the project "${project.title}" in ${project.location}.`);
-      waCta.href = `https://wa.me/${rawWa}?text=${message}`;
+    if (waCta) {
+      const existingHref = waCta.getAttribute('href') || '';
+      const rawWa = state.site
+        ? sanitizeWa(state.site.whatsapp || state.site.phone)
+        : sanitizeWa(existingHref.split('?')[0]);
+      const company = (state.site && state.site.companyName) || 'Malik RCC Construction';
+      const message = encodeURIComponent(`Hi ${company}, I want to inquire about the project "${project.title}" in ${project.location}.`);
+      if (rawWa) waCta.href = `https://wa.me/${rawWa}?text=${message}`;
     }
 
     if (typeof modal.showModal === 'function') {
       modal.showModal();
     } else {
       modal.setAttribute('open', 'true');
+    }
+  }
+
+  function resetModalState() {
+    const img = document.getElementById('modal-project-img');
+    if (img) {
+      img.removeAttribute('src');
+      img.alt = '';
+    }
+    if (state.triggerElement) {
+      state.triggerElement.focus();
+      state.triggerElement = null;
     }
   }
 
@@ -333,11 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
       modal.close();
     } else {
       modal.removeAttribute('open');
-    }
-
-    if (state.triggerElement) {
-      state.triggerElement.focus();
-      state.triggerElement = null;
+      resetModalState();
     }
   }
 
@@ -359,12 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (modal) {
-      modal.addEventListener('close', () => {
-        if (state.triggerElement) {
-          state.triggerElement.focus();
-          state.triggerElement = null;
-        }
-      });
+      modal.addEventListener('close', resetModalState);
     }
   }
 
@@ -395,6 +389,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Helper Utility Functions
+  function formatLogId(id) {
+    return `LOG-${String(id || '').replace(/^proj-/i, '').toUpperCase()}`;
+  }
+
+  function sanitizeWa(num) {
+    return String(num || '').replace(/[^\d]/g, '');
+  }
+
   function updateTextContent(id, text) {
     if (text === null || text === undefined) return;
     const el = document.getElementById(id);

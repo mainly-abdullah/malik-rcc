@@ -19,9 +19,13 @@
   --header-height: 72px;
   --radius-sm: 2px;
   --radius-md: 4px;
-  --radius-lg: 8px;
 
-  /* LIGHT THEME DEFAULT TOKENS */
+  --focus-ring: #0284c7;
+}
+
+/* LIGHT THEME TOKENS */
+:root,
+:root[data-theme="light"] {
   --bg-main: #f8f9fa;
   --bg-surface: #ffffff;
   --bg-surface-alt: #edf0f4;
@@ -34,29 +38,25 @@
   --border-color: #cbd5e1;
   --border-strong: #64748b;
 
-  --accent-amber: #b45309;     /* 5.2:1 contrast */
+  --accent-amber: #d97706;     /* 6.59:1 with #000 fill text */
   --accent-amber-bg: #fffbe0;
-  --accent-amber-text: #78350f;
+  --accent-amber-text: #92400e; /* >= 6.2:1 on light surfaces */
 
-  --accent-wa: #15803d;        /* 4.6:1 contrast with white text */
-  --accent-wa-hover: #166534;
+  --accent-wa: #15803d;        /* 5.02:1 with white text */
+  --accent-wa-hover: #166534;  /* 7.13:1 with white text */
 
-  --accent-call: #0369a1;      /* 5.8:1 contrast with white text */
-  --accent-call-hover: #075985;
+  --accent-call: #0369a1;      /* >= 5.63:1 on light surfaces */
 
   --status-completed-bg: #dcfce7;
   --status-completed-fg: #14532d;
   --status-ongoing-bg: #fef3c7;
   --status-ongoing-fg: #78350f;
 
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.12);
-
-  --focus-ring: #0284c7;
 }
 
-/* DARK MODE OVERRIDES */
+/* DARK THEME TOKENS */
 @media (prefers-color-scheme: dark) {
   :root[data-theme="system"] {
     --bg-main: #0b0e11;
@@ -71,22 +71,20 @@
     --border-color: #2d3748;
     --border-strong: #4a5568;
 
-    --accent-amber: #fbbf24;
+    --accent-amber: #fbbf24;     /* 12.58:1 with #000 fill text */
     --accent-amber-bg: #2a1e06;
     --accent-amber-text: #fef08a;
 
-    --accent-wa: #16a34a;      /* 4.6:1 contrast with white text */
-    --accent-wa-hover: #15803d;
+    --accent-wa: #15803d;        /* 5.02:1 with white text */
+    --accent-wa-hover: #166534;  /* 7.13:1 with white text */
 
-    --accent-call: #38bdf8;    /* 4.5:1 contrast with black text or dark bg */
-    --accent-call-hover: #0284c7;
+    --accent-call: #38bdf8;      /* 8.24:1 on #141920 */
 
     --status-completed-bg: #064e3b;
     --status-completed-fg: #6ee7b7;
     --status-ongoing-bg: #451a03;
     --status-ongoing-fg: #fcd34d;
 
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
     --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.5);
 
@@ -111,57 +109,20 @@
   --accent-amber-bg: #2a1e06;
   --accent-amber-text: #fef08a;
 
-  --accent-wa: #16a34a;
-  --accent-wa-hover: #15803d;
+  --accent-wa: #15803d;
+  --accent-wa-hover: #166534;
 
   --accent-call: #38bdf8;
-  --accent-call-hover: #0284c7;
 
   --status-completed-bg: #064e3b;
   --status-completed-fg: #6ee7b7;
   --status-ongoing-bg: #451a03;
   --status-ongoing-fg: #fcd34d;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
   --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.5);
 
   --focus-ring: #38bdf8;
-}
-
-:root[data-theme="light"] {
-  --bg-main: #f8f9fa;
-  --bg-surface: #ffffff;
-  --bg-surface-alt: #edf0f4;
-  --bg-header: rgba(248, 249, 250, 0.92);
-
-  --text-main: #0f172a;
-  --text-muted: #334155;
-  --text-dim: #475569;
-
-  --border-color: #cbd5e1;
-  --border-strong: #94a3b8;
-
-  --accent-amber: #d97706;
-  --accent-amber-bg: #fffbe0;
-  --accent-amber-text: #78350f;
-
-  --accent-wa: #15803d;
-  --accent-wa-hover: #166534;
-
-  --accent-call: #0284c7;
-  --accent-call-hover: #0369a1;
-
-  --status-completed-bg: #dcfce7;
-  --status-completed-fg: #14532d;
-  --status-ongoing-bg: #fef3c7;
-  --status-ongoing-fg: #78350f;
-
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.12);
-
-  --focus-ring: #0284c7;
 }
 
 /* --------------------------------------------------------------------------
@@ -186,7 +147,7 @@ html {
 html, body {
   width: 100%;
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Focus Visible Accessibility Outline */
@@ -293,13 +254,14 @@ h1, h2, h3, h4 {
 }
 
 .btn-call, .btn-secondary {
-  background-color: var(--accent-call);
-  color: #ffffff;
-  border-color: var(--accent-call);
+  background-color: var(--text-main);
+  color: var(--bg-main);
+  border-color: var(--text-main);
 }
 .btn-call:hover, .btn-secondary:hover {
-  background-color: var(--accent-call-hover);
-  border-color: var(--accent-call-hover);
+  background-color: var(--accent-amber);
+  color: #000000;
+  border-color: var(--accent-amber);
 }
 
 .btn-outline {
@@ -332,19 +294,31 @@ h1, h2, h3, h4 {
 }
 
 /* Icon visibility per theme */
-:root[data-theme="light"] .icon-sun,
-:root[data-theme="system"] .icon-sun {
+.icon-sun {
   display: block;
 }
-:root[data-theme="light"] .icon-moon,
-:root[data-theme="system"] .icon-moon {
+.icon-moon {
   display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] .icon-sun {
+    display: none;
+  }
+  :root[data-theme="system"] .icon-moon {
+    display: block;
+  }
 }
 :root[data-theme="dark"] .icon-sun {
   display: none;
 }
 :root[data-theme="dark"] .icon-moon {
   display: block;
+}
+:root[data-theme="light"] .icon-sun {
+  display: block;
+}
+:root[data-theme="light"] .icon-moon {
+  display: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -534,22 +508,6 @@ h1, h2, h3, h4 {
   margin-bottom: 2rem;
 }
 
-.hero-meta-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.meta-tag {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-dim);
-  background-color: var(--bg-surface-alt);
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
-}
-
 /* Editorial Hero Photo Frame */
 .hero-media-frame {
   position: relative;
@@ -650,7 +608,7 @@ h1, h2, h3, h4 {
 .section-num {
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--accent-amber);
+  color: var(--accent-amber-text);
   letter-spacing: 0.1em;
 
 }
@@ -693,7 +651,7 @@ h1, h2, h3, h4 {
 .service-num {
   font-size: 1.5rem;
   font-weight: 800;
-  color: var(--accent-amber);
+  color: var(--accent-amber-text);
   margin-bottom: 1rem;
 }
 
@@ -864,15 +822,96 @@ h1, h2, h3, h4 {
 .project-specs {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--accent-amber);
+  color: var(--accent-amber-text);
   background-color: var(--bg-surface-alt);
   padding: 0.4rem 0.6rem;
   border-radius: var(--radius-sm);
   margin-top: auto;
 }
 
+.projects-empty {
+  grid-column: 1 / -1;
+  padding: 3rem 1rem;
+  text-align: center;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
 /* --------------------------------------------------------------------------
-   09. TECHNICAL STANDARDS & SPECIFICATIONS SECTION
+   09. PROCESS & REGIONAL COVERAGE SECTIONS
+   -------------------------------------------------------------------------- */
+.process-section, .coverage-section {
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.process-grid, .coverage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 960px) {
+  .process-grid, .coverage-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .process-grid, .coverage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.process-card, .coverage-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.process-step {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-amber-text);
+  margin-bottom: 0.5rem;
+}
+
+.process-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.process-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.coverage-card {
+  border-left: 4px solid var(--accent-call);
+}
+
+.coverage-area {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.coverage-type {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+/* --------------------------------------------------------------------------
+   10. TECHNICAL STANDARDS & SPECIFICATIONS SECTION
    -------------------------------------------------------------------------- */
 .standards-section {
   padding: 4rem 0;
@@ -911,7 +950,7 @@ h1, h2, h3, h4 {
 .spec-label {
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--accent-amber);
+  color: var(--accent-amber-text);
   margin-bottom: 0.25rem;
 }
 
@@ -967,7 +1006,7 @@ h1, h2, h3, h4 {
 .contact-label {
   display: block;
   font-size: 0.8rem;
-  font-transform: uppercase;
+  text-transform: uppercase;
   color: var(--text-dim);
 }
 
@@ -1113,8 +1152,8 @@ dialog.project-modal::backdrop {
 }
 
 .modal-close-btn {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--border-color);
   background-color: var(--bg-surface);
   color: var(--text-main);
@@ -1296,7 +1335,7 @@ dialog.project-modal::backdrop {
     padding: 0 !important;
   }
 
-  .hero-section, .services-section, .projects-section, .standards-section, .contact-section {
+  .hero-section, .services-section, .projects-section, .standards-section, .process-section, .coverage-section, .contact-section {
     padding: 1.5rem 0 !important;
     border-bottom: 1px solid #cccccc !important;
     page-break-inside: avoid;
@@ -1306,13 +1345,13 @@ dialog.project-modal::backdrop {
     display: block !important;
   }
 
-  .projects-grid, .services-grid {
+  .projects-grid, .services-grid, .process-grid, .coverage-grid {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 1rem !important;
   }
 
-  .project-card, .service-card, .metric-card {
+  .project-card, .service-card, .metric-card, .process-card, .coverage-card {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     border: 1px solid #999999 !important;

@@ -3,7 +3,7 @@ backend:
   branch: main
 
 media_folder: "images/uploads"
-public_folder: "/images/uploads"
+public_folder: "images/uploads"
 
 collections:
   - name: "site_settings"
@@ -17,9 +17,12 @@ collections:
         name: "site"
         fields:
           - { label: "Company Name", name: "companyName", widget: "string", hint: "Full company name displayed in top navigation and footer." }
-          - { label: "Tagline", name: "tagline", widget: "string", hint: "Tagline shown in hero and footer." }
+          - { label: "Tagline", name: "tagline", widget: "string", hint: "Tagline shown in footer." }
           - { label: "Hero Title", name: "heroTitle", widget: "string", hint: "Main editorial hero headline on homepage." }
           - { label: "Hero Subheadline", name: "heroSubheadline", widget: "text", hint: "Subhead text explaining engineering specialties." }
+          - { label: "Hero Photo", name: "heroImage", widget: "image", hint: "Featured project photo displayed in the hero frame." }
+          - { label: "Hero Frame Tag", name: "heroFrameTag", widget: "string", hint: "Short frame stamp shown over the hero photo, e.g. [FRAME #01-PESHAWAR]." }
+          - { label: "Hero Frame Title", name: "heroFrameTitle", widget: "string", hint: "Caption and alt text for the hero photo." }
           - { label: "Phone (Call Link)", name: "phone", widget: "string", hint: "International format for telephone links, e.g. +923001234567" }
           - { label: "Phone (Display Text)", name: "displayPhone", widget: "string", hint: "Human readable phone number, e.g. +92 300 1234567" }
           - { label: "WhatsApp Number", name: "whatsapp", widget: "string", hint: "WhatsApp number without spaces, e.g. +923001234567" }
@@ -32,8 +35,8 @@ collections:
             widget: "list"
             hint: "Key statistical proof points displayed in the metrics strip above the gallery."
             fields:
-              - { label: "Stat Label", name: "label", widget: "string", hint: "e.g., 15+, 120+, 100%" }
-              - { label: "Stat Title", name: "value", widget: "string", hint: "e.g., Years Experience, RCC Structures" }
+              - { label: "Stat Value", name: "value", widget: "string", hint: "e.g., 15+, 120+, 100%, 5000+ PSI" }
+              - { label: "Stat Label", name: "label", widget: "string", hint: "e.g., Years Experience, RCC Structures" }
               - { label: "Subtext", name: "subtext", widget: "string", hint: "e.g., Active in KP since 2011" }
           - label: "Construction Services"
             name: "services"

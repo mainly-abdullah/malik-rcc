@@ -10,25 +10,28 @@
   "copyrightYear": 2026,
   "heroTitle": "Structural Reliability, Documented",
   "heroSubheadline": "Engineered RCC foundations, heavy commercial frameworks, and civic infrastructure built to withstand seismic stress across Peshawar & KP.",
+  "heroImage": "images/uploads/hero-featured.jpg",
+  "heroFrameTag": "[FRAME #01-PESHAWAR]",
+  "heroFrameTitle": "Khyber Towers Shear Core Frame",
   "metrics": [
     {
-      "label": "15+",
-      "value": "Years Experience",
+      "value": "15+",
+      "label": "Years Experience",
       "subtext": "Active in KP since 2011"
     },
     {
-      "label": "120+",
-      "value": "RCC Structures",
+      "value": "120+",
+      "label": "RCC Structures",
       "subtext": "Zero structural failures"
     },
     {
-      "label": "100%",
-      "value": "On-Time Delivery",
+      "value": "100%",
+      "label": "On-Time Delivery",
       "subtext": "Strict engineering timelines"
     },
     {
-      "label": "5000+ PSI",
-      "value": "Concrete Strength",
+      "value": "5000+ PSI",
+      "label": "Concrete Strength",
       "subtext": "Tested batching standards"
     }
   ],
